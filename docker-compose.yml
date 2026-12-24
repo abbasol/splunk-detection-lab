@@ -1,0 +1,18 @@
+services:
+  splunk:
+    image: splunk/splunk:latest
+    container_name: splunk
+    environment:
+      SPLUNK_START_ARGS: --accept-license
+      SPLUNK_GENERAL_TERMS: --accept-sgt-current-at-splunk-com
+      SPLUNK_PASSWORD: ${SPLUNK_PASSWORD}
+    ports:
+      - "127.0.0.1:8000:8000"
+      - "192.168.179.129:9997:9997"
+    volumes:
+      - splunk-etc:/opt/splunk/etc
+      - splunk-var:/opt/splunk/var
+      - /var/log/suricata:/var/log/suricata:ro
+volumes:
+  splunk-etc:
+  splunk-var:

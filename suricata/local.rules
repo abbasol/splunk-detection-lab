@@ -1,0 +1,1 @@
+alert tcp any any -> $HOME_NET any (msg:"LAB Possible TCP SYN Port Scan"; flags:S; detection_filter:track by_src, count 20, seconds 10; classtype:attempted-recon; sid:9000001; rev:1;)
